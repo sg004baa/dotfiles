@@ -3,3 +3,4 @@ vim.g.python_indent = {
   nested_paren = "shiftwidth()",
   closed_paren_align_last_line = false,
 }
+vim.opt.indentkeys:remove({":", "<:>"})
