@@ -1,7 +1,6 @@
-local mason_bin = vim.fn.stdpath("data") .. "/mason/bin"
-
 return {
-  cmd = { mason_bin .. "/ruff", "server" },
+  use_mason = true,
+  cmd = { "ruff", "server" },
   filetypes = { 'python' },
   root_markers = { "Pipfile", ".git" },
   init_options = {
