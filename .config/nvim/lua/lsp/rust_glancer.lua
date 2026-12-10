@@ -1,7 +1,6 @@
 
 return {
-  -- TODO: use Mason if fixed below
-  -- https://github.com/mason-org/mason-registry/pull/18337
+  use_mason = true,
   cmd = { "rust-glancer", "lsp" },
   filetypes = { "rust" },
   root_dir = function(bufnr, on_dir)
