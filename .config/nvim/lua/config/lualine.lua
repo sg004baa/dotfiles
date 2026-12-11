@@ -102,19 +102,21 @@ ins_left {
 
 ins_left {
   function()
-    local msg = ''
     local buf_ft = vim.api.nvim_get_option_value('filetype', { buf = 0 })
-    local clients = vim.lsp.get_clients()
+    local clients = vim.lsp.get_clients({ bufnr = 0 })
     if next(clients) == nil then
-      return msg
+      return ''
     end
+
+    local names = {}
     for _, client in ipairs(clients) do
       local filetypes = client.config.filetypes
-      if filetypes and vim.fn.index(filetypes, buf_ft) ~= -1 and client.name ~= "null-ls" then
-        return client.name:match("([^_]+)")
+      if filetypes and vim.fn.index(filetypes, buf_ft) ~= -1 and client.name ~= 'null-ls' then
+        table.insert(names, client.name:match('([^_]+)'))
       end
     end
-    return msg
+
+    return table.concat(names, ', ')
   end,
   icon = ' ',
   color = { fg = colors.violet, gui = 'bold' },
